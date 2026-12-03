@@ -48,7 +48,9 @@ body {
   text-decoration: none;
 }
 
-.site-header nav a:hover {
+/* all header links share the same hover + "you are here" underline */
+.site-header a:hover,
+.site-header a[aria-current="page"] {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -81,6 +83,7 @@ body {
 
 .collection-image {
   width: 100%;
+  height: auto; /* keep the photo's shape now that <img> has width/height */
   /* aspect-ratio: 4 / 5; */
   object-fit: contain;
   background: var(--bg);
@@ -326,5 +329,30 @@ body {
     transition:
       opacity 0.3s ease,
       visibility 0.3s ease;
+  }
+}
+
+/* ---------- DESKTOP COLLECTIONS: fit both rows + captions on one screen ---------- */
+@media (min-width: 901px) {
+  .image-gallery--collection {
+    /* header, title, two captions, row gap and footer clearance */
+    --chrome: 430px;
+    /* each row gets half of what's left, but never shrinks below 190px */
+    --row-h: max(190px, calc((100dvh - var(--chrome)) / 2));
+    padding: 32px 0 0;
+  }
+
+  .image-gallery--collection .collection-name {
+    margin-bottom: 24px;
+  }
+
+  /* portraits scale up 10% into the gap above them: grow the gap to match */
+  .image-gallery--collection .gallery-container {
+    row-gap: calc(40px + var(--row-h) * 0.1);
+  }
+
+  /* square frames, capped at the row height (landscapes keep their size) */
+  .image-gallery--collection .collection-image {
+    max-height: var(--row-h);
   }
 }
